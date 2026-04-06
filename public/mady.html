@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShadowChat - Mady</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-box">
+          <svg viewBox="0 0 120 120" class="logo-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="shieldPink" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#ff4fb8"></stop>
+                <stop offset="100%" stop-color="#ff0f8a"></stop>
+              </linearGradient>
+              <linearGradient id="shadowDark" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#2a0b35"></stop>
+                <stop offset="100%" stop-color="#0c0716"></stop>
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M60 8 L100 24 L100 58 C100 82 84 102 60 112 C36 102 20 82 20 58 L20 24 Z"
+              fill="url(#shieldPink)"
+            />
+            <path
+              d="M60 8 L100 24 L100 58 C100 82 84 102 60 112 Z"
+              fill="url(#shadowDark)"
+              opacity="0.95"
+            />
+            <circle cx="38" cy="44" r="4.5" fill="#4a123e" />
+            <circle cx="50" cy="44" r="4.5" fill="#4a123e" />
+            <circle cx="62" cy="44" r="4.5" fill="#4a123e" />
+            <path
+              d="M64 33 C54 34 45 42 41 52 C38 59 40 74 48 82 L40 77 C36 75 34 70 35 66 C39 48 49 35 64 33 Z"
+              fill="#0d0718"
+            />
+            <path
+              d="M65 33 C77 34 87 43 90 55 C91 61 89 70 84 77 L74 86 L80 72 L70 80 L61 86 L51 80 L41 72 L47 86 L37 77 C31 70 30 60 32 53 C37 41 48 34 65 33 Z"
+              fill="#0a0615"
+            />
+            <path d="M52 55 L59 57 L55 60 Z" fill="#ff4fb8" />
+            <path d="M68 55 L61 57 L65 60 Z" fill="#ff4fb8" />
+          </svg>
+        </div>
+
+        <div class="brand-text">
+          <div class="brand-title">
+            <span class="brand-white">Shadow</span><span class="brand-pink">Chat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-divider"></div>
+
+      <div class="header-tagline">Chat chiffré de bout en bout</div>
+    </header>
+
+    <section class="top-grid">
+      <div class="card status-card">
+        <h2>Session sécurisée</h2>
+
+        <div class="status-row">
+          <span class="status-label">Utilisateur</span>
+          <span class="status-value">Mady</span>
+        </div>
+
+        <div class="status-row">
+          <span class="status-label">Destinataire</span>
+          <span class="status-value">Iba</span>
+        </div>
+
+        <div class="status-row">
+          <span class="status-label">WebSocket</span>
+          <span class="status-badge" id="status">Connexion...</span>
+        </div>
+
+        <div class="status-row">
+          <span class="status-label">Sécurité</span>
+          <span class="status-badge" id="securityStatus">Initialisation...</span>
+        </div>
+
+        <div class="status-row">
+          <span class="status-label">Vérification</span>
+          <span class="status-badge" id="verifiedBadge">En attente</span>
+        </div>
+
+        <div class="status-row">
+          <button id="toggleDebugBtn" type="button">Afficher détails de sécurité</button>
+        </div>
+
+        <div id="debugPanel" style="display: none; margin-top: 15px;">
+          <div class="status-row">
+            <span class="status-label">Empreinte locale</span>
+            <span class="status-value" id="localFingerprint">...</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Empreinte distante</span>
+            <span class="status-value" id="remoteFingerprint">...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card composer-card">
+      <h3>Envoyer un message à Iba</h3>
+      <textarea id="messageInput" placeholder="Tape ton message ici..."></textarea>
+      <button id="sendBtn" type="button">Envoyer</button>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="card">
+        <h3>Messages</h3>
+        <div id="messages" class="messages"></div>
+      </div>
+
+      <div class="card" id="logContainer" style="display: none;">
+        <h3>Journal technique</h3>
+        <div id="log" class="log"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    window.CHAT_CONFIG = {
+      username: "Mady",
+      target: "Iba"
+    };
+  </script>
+  <script src="/app.js"></script>
+</body>
+</html>
